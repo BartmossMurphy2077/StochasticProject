@@ -1,5 +1,6 @@
 # Virtual environment
 .venv/
+results/ 
 
 # Python cache and bytecode
 __pycache__/
