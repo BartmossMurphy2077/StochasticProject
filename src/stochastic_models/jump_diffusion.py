@@ -21,6 +21,7 @@ def simulate_merton(
     n_steps,
     rng,
     barrier=None,
+    record_events=False,
 ):
     """Simulate Merton paths and optional continuous-barrier survival weights.
 
@@ -41,6 +42,10 @@ def simulate_merton(
         Contains ones when no barrier is provided.
     jump_counts : ndarray, shape (n_paths,)
         Number of Poisson jumps on each path over the whole maturity.
+    jump_events : list of dict, optional
+        Returned only when ``record_events=True``. Each record includes the path
+        index, exact jump time, pre-jump price, post-jump price, and log jump size.
+        This event log is useful for explaining and plotting individual jumps.
     """
     # Reject inputs that would make the stock process or time grid invalid.
     if spot <= 0 or maturity <= 0:
@@ -63,6 +68,8 @@ def simulate_merton(
     log_prices = np.empty((n_paths, n_steps + 1), dtype=float)
     survival_weights = np.ones(n_paths, dtype=float)
     total_jump_counts = np.zeros(n_paths, dtype=np.int32)
+    # Only collect individual event details when a visual or diagnostic requests them.
+    jump_events = [] if record_events else None
     log_prices[:, 0] = math.log(spot)
 
     # Process paths in batches to limit the size of temporary random arrays.
@@ -142,9 +149,29 @@ def simulate_merton(
                     batch_survival[has_this_jump] *= bridge_survival
 
                 # Apply the jump multiplicatively in price, additively in log price.
-                current_log_price[has_this_jump] = (
-                    log_before_jump + jump_sizes[has_this_jump, jump_number]
-                )
+                jump_log_returns = jump_sizes[has_this_jump, jump_number]
+                log_after_jump = log_before_jump + jump_log_returns
+
+                # Save exact event details only for the interactive path illustration.
+                if record_events:
+                    global_path_indices = batch_start + np.flatnonzero(has_this_jump)
+                    for path_index, event_fraction, pre_log, post_log, jump_log_return in zip(
+                        global_path_indices,
+                        next_event_time,
+                        log_before_jump,
+                        log_after_jump,
+                        jump_log_returns,
+                    ):
+                        jump_events.append({
+                            "path_index": int(path_index),
+                            "time": float(step * dt + event_fraction * dt),
+                            "pre_jump_price": float(math.exp(pre_log)),
+                            "post_jump_price": float(math.exp(post_log)),
+                            "jump_log_return": float(jump_log_return),
+                        })
+
+                # Continue the path from its post-jump log price.
+                current_log_price[has_this_jump] = log_after_jump
 
                 # Check the stock immediately after this jump for barrier knockout.
                 if barrier is not None:
@@ -194,6 +221,9 @@ def simulate_merton(
         survival_weights[batch_start:batch_stop] = batch_survival
         total_jump_counts[batch_start:batch_stop] = batch_jump_counts
 
+    # Keep the established three-array return for every existing caller by default.
+    if record_events:
+        return log_prices, survival_weights, total_jump_counts, jump_events
     return log_prices, survival_weights, total_jump_counts
 
 
