@@ -24,3 +24,7 @@ build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Generated Task 4 notebook outputs
+/results/figures/task04/
+/results/tables/task04/

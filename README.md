@@ -2,7 +2,7 @@
 
 University group project on Monte Carlo simulation, stochastic processes, and financial applications.
 
-The repository holds shared Python code, Jupyter notebooks, and a place for figures and tables. Mathematical models and experiments are added notebook by notebook. This setup only prepares the working environment.
+The repository holds shared Python code, Jupyter notebooks, and a place for figures and tables. Mathematical models and experiments are added notebook by notebook.
 
 ## Project Overview
 
@@ -53,7 +53,7 @@ The notebooks are reserved for these topics:
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
-Each notebook is a starter template: a title, the task it belongs to, a short description, and the section headings the analysis should follow. The algorithms themselves are not written yet.
+Notebook 04 runs the Amazon European call study with the bundled 2024 closing prices. Notebook 05 contains the barrier option methods and the experiment design. The remaining notebooks are starter templates.
 
 ## Prerequisites
 
@@ -165,7 +165,7 @@ Activation puts this project's JupyterLab on `PATH`. If Anaconda or another Pyth
 
 ## Running the Notebooks
 
-In JupyterLab, select the kernel **Python (Stochastic Models)** if it is not already selected. Run cells from top to bottom.
+In JupyterLab, select the kernel **Python (Stochastic Models)** if it is not already selected. Run cells from top to bottom. Notebook 04 can run on its own. It saves figures and tables in the `task04` subfolders under `results/`.
 
 Recommended order:
 
