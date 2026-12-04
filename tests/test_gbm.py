@@ -1,0 +1,81 @@
+import unittest
+
+import numpy as np
+
+from stochastic_models.gbm import (
+    gbm_moments,
+    simulate_gbm,
+    simulate_gbm_euler,
+    simulate_gbm_terminal,
+)
+from stochastic_models.utils import monte_carlo_estimate
+
+
+class GeometricBrownianMotionTests(unittest.TestCase):
+    def test_exact_simulation_shape_initial_value_and_reproducibility(self):
+        first = simulate_gbm(100, 0.04, 0.2, 1, 12, 8, np.random.default_rng(42))
+        second = simulate_gbm(100, 0.04, 0.2, 1, 12, 8, np.random.default_rng(42))
+
+        self.assertEqual(first.shape, (8, 13))
+        np.testing.assert_array_equal(first[:, 0], np.full(8, 100.0))
+        np.testing.assert_array_equal(first, second)
+        self.assertTrue(np.all(first > 0))
+
+    def test_zero_volatility_gives_deterministic_exact_path(self):
+        paths = simulate_gbm(50, 0.1, 0, 1, 4, 2, np.random.default_rng(1))
+        expected = 50 * np.exp(0.1 * np.linspace(0, 1, 5))
+
+        np.testing.assert_allclose(paths, np.tile(expected, (2, 1)))
+
+    def test_zero_volatility_gives_euler_path(self):
+        paths = simulate_gbm_euler(50, 0.1, 0, 1, 4, 2, np.random.default_rng(1))
+        expected = 50 * (1 + 0.1 / 4) ** np.arange(5)
+
+        np.testing.assert_allclose(paths, np.tile(expected, (2, 1)))
+
+    def test_terminal_sampler_matches_exact_moments(self):
+        s0, mu, sigma, maturity = 100, 0.05, 0.2, 1
+        samples = simulate_gbm_terminal(
+            s0, mu, sigma, maturity, 200_000, np.random.default_rng(7)
+        )
+        mean, variance = gbm_moments(s0, mu, sigma, maturity)
+        result = monte_carlo_estimate(samples)
+
+        self.assertEqual(samples.shape, (200_000,))
+        self.assertTrue(np.all(samples > 0))
+        self.assertLess(abs(result.estimate - mean), 4 * result.std_error)
+        self.assertAlmostEqual(samples.var(ddof=1) / variance, 1, delta=0.03)
+
+    def test_log_terminal_value_has_exact_normal_moments(self):
+        paths = simulate_gbm(100, 0.05, 0.3, 2, 50, 50_000, np.random.default_rng(3))
+        log_returns = np.log(paths[:, -1] / 100)
+
+        self.assertAlmostEqual(log_returns.mean(), (0.05 - 0.5 * 0.09) * 2, delta=0.01)
+        self.assertAlmostEqual(log_returns.var(ddof=1), 0.09 * 2, delta=0.005)
+
+    def test_exact_and_euler_use_same_draws_for_same_seed(self):
+        exact = simulate_gbm(100, 0.05, 0.2, 1, 1, 5, np.random.default_rng(11))
+        euler = simulate_gbm_euler(100, 0.05, 0.2, 1, 1, 5, np.random.default_rng(11))
+        normals = np.random.default_rng(11).standard_normal((5, 1))[:, 0]
+
+        np.testing.assert_allclose(exact[:, 1], 100 * np.exp(0.03 + 0.2 * normals))
+        np.testing.assert_allclose(euler[:, 1], 100 * (1 + 0.05 + 0.2 * normals))
+
+    def test_monte_carlo_estimate_interval(self):
+        result = monte_carlo_estimate([1.0, 2.0, 3.0, 4.0], confidence=0.95)
+
+        self.assertEqual(result.estimate, 2.5)
+        self.assertAlmostEqual(result.std_error, np.std([1, 2, 3, 4], ddof=1) / 2)
+        self.assertAlmostEqual(result.ci_high - result.estimate, 1.959964 * result.std_error, places=5)
+        with self.assertRaises(ValueError):
+            monte_carlo_estimate([1.0])
+
+    def test_invalid_parameters_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "s0 must be positive"):
+            simulate_gbm(0, 0.04, 0.2, 1, 10, 5, np.random.default_rng(1))
+        with self.assertRaisesRegex(ValueError, "n_steps must be a positive integer"):
+            simulate_gbm(100, 0.04, 0.2, 1, 0, 5, np.random.default_rng(1))
+
+
+if __name__ == "__main__":
+    unittest.main()
