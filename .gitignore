@@ -25,6 +25,8 @@ build/
 .mypy_cache/
 .ruff_cache/
 
-# Generated Task 4 notebook outputs
+# Generated option study outputs
 /results/figures/task04/
 /results/tables/task04/
+/results/figures/task05_06/
+/results/tables/task05_06/
