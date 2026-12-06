@@ -47,13 +47,14 @@ The notebooks are reserved for these topics:
 | `notebooks/02_brownian_motion.ipynb` | Task 2. Brownian motion simulation and checks. |
 | `notebooks/03_geometric_brownian_motion.ipynb` | Task 3. Geometric Brownian motion. |
 | `notebooks/04_european_call.ipynb` | Task 4. European call, Monte Carlo and Black–Scholes. |
-| `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Continuous and discrete up-and-out barriers. |
+| `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Joint continuous and discrete barrier study and continuous grid refinement. |
+| `notebooks/06_discrete_barrier_options.ipynb` | Task 6. Standalone discrete barrier pricing, monitoring schedules, and sensitivity. |
 | `notebooks/06_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
 | `notebooks/07_snowball_options.ipynb` | Task 8 (optional). Snowball option case study. |
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
-Notebook 04 runs the Amazon European call study with the bundled 2024 closing prices. Notebook 05 runs the continuous and discrete barrier option experiments using the same calibrated inputs. The remaining notebooks are starter templates.
+Notebook 04 runs the Amazon European call study with the bundled 2024 closing prices. Notebook 05 runs the joint barrier study. Notebook 06 for discrete barriers uses the same calibrated inputs and focuses on Task 6.
 
 ## Prerequisites
 
@@ -165,7 +166,7 @@ Activation puts this project's JupyterLab on `PATH`. If Anaconda or another Pyth
 
 ## Running the Notebooks
 
-In JupyterLab, select the kernel **Python (Stochastic Models)** if it is not already selected. Run cells from top to bottom. Notebooks 04 and 05 each run independently using the bundled Amazon dataset. They save figures and tables in the `task04` and `task05_06` subfolders under `results/`.
+In JupyterLab, select the kernel **Python (Stochastic Models)** if it is not already selected. Run cells from top to bottom. The Amazon notebooks each run independently using the bundled dataset. Each study uses its own subfolder for figures and tables. Notebook 04 uses `task04`, Notebook 05 uses `task05_06`, and the discrete barrier notebook uses `task06`.
 
 Recommended order:
 
@@ -174,8 +175,9 @@ Recommended order:
 3. `03_geometric_brownian_motion.ipynb`
 4. `04_european_call.ipynb`
 5. `05_barrier_options.ipynb`
-6. `06_jump_diffusion.ipynb`
-7. `07_snowball_options.ipynb` (optional case study)
+6. `06_discrete_barrier_options.ipynb`
+7. `06_jump_diffusion.ipynb`
+8. `07_snowball_options.ipynb` (optional case study)
 
 Later notebooks assume the earlier processes are understood. Barrier and European pricing both rely on geometric Brownian motion. The jump-diffusion notebook should be in place before any experiment that adds jumps to a price path.
 

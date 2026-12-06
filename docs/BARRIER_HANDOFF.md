@@ -37,3 +37,27 @@ Final verification on 6 December 2026 used a fresh Python environment. Both
 notebooks ran end to end in separate Jupyter kernels, and all seven unit tests
 passed. Notebook 04 generated four tables and three figures. Notebook 05
 generated six tables and five figures.
+
+## Standalone Task 6 notebook · 6 December 2026
+
+Christian and Codex · `feature/amazon-barrier-study`
+
+- Added `notebooks/06_discrete_barrier_options.ipynb` and listed it in the
+  README. The existing `06_jump_diffusion.ipynb` belongs to Task 7.
+- The new notebook uses the same Amazon calibration and pricing functions.
+  It includes a missed-crossing example, nested schedules with shared exact
+  GBM paths, a paired continuous comparison, daily barrier and volatility
+  sweeps, and a daily sample-size experiment.
+- Run All generates five tables under `results/tables/task06/` and four
+  figures under `results/figures/task06/`. The joint study in Notebook 05
+  retains the continuous grid refinement experiment.
+- Tasks 5 and 6 share the existing pricing interface. Use Notebook 06 for
+  the Task 6 presentation and Notebook 05 for the continuous barrier
+  derivation and grid convergence.
+- All seven existing unit tests passed. Run All passed in fresh Jupyter
+  kernels from both the repository root and `notebooks/`. It reproduced the
+  monthly price of 70.32 USD, daily price of 62.34 USD, and continuous bridge
+  price of 59.85 USD. The paired daily premium was 2.50 USD.
+- The case still uses evenly spaced dates in model time and illustrative
+  contract parameters. The next integration check is to rerun the Task 6
+  notebook when the shared Task 3 code is combined with the barrier branch.
