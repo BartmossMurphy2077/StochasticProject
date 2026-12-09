@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from stochastic_models.gbm import (
+    euler_gbm_moments,
     gbm_moments,
     simulate_gbm,
     simulate_gbm_euler,
@@ -60,6 +61,23 @@ class GeometricBrownianMotionTests(unittest.TestCase):
 
         np.testing.assert_allclose(exact[:, 1], 100 * np.exp(0.03 + 0.2 * normals))
         np.testing.assert_allclose(euler[:, 1], 100 * (1 + 0.05 + 0.2 * normals))
+
+    def test_euler_moments_match_simulation_and_converge(self):
+        s0, mu, sigma, maturity, steps = 100, 0.05, 0.4, 1, 4
+        mean, variance = euler_gbm_moments(s0, mu, sigma, maturity, steps)
+        paths = simulate_gbm_euler(
+            s0, mu, sigma, maturity, steps, 400_000, np.random.default_rng(5)
+        )
+        result = monte_carlo_estimate(paths[:, -1])
+
+        self.assertLess(abs(result.estimate - mean), 4 * result.std_error)
+        self.assertAlmostEqual(paths[:, -1].var(ddof=1) / variance, 1, delta=0.03)
+        # One step: S_T = s0 (1 + mu T + sigma sqrt(T) Z).
+        np.testing.assert_allclose(euler_gbm_moments(s0, mu, sigma, 1, 1), (105.0, 1600.0))
+        exact_mean, exact_variance = gbm_moments(s0, mu, sigma, maturity)
+        fine_mean, fine_variance = euler_gbm_moments(s0, mu, sigma, maturity, 10_000)
+        self.assertAlmostEqual(fine_mean, exact_mean, places=2)
+        self.assertAlmostEqual(fine_variance / exact_variance, 1, places=3)
 
     def test_monte_carlo_estimate_interval(self):
         result = monte_carlo_estimate([1.0, 2.0, 3.0, 4.0], confidence=0.95)

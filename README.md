@@ -53,7 +53,7 @@ The notebooks are reserved for these topics:
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
-The notebooks provide the explanation and experiments for each task. The Task 3 notebook uses the shared GBM Monte Carlo simulators in `src/stochastic_models/gbm.py` (exact terminal sampling, exact grid transitions, and Euler–Maruyama) and the `monte_carlo_estimate` helper in `src/stochastic_models/utils.py`; the remaining tasks are still starter templates. Run the tests with `python -m unittest discover -s tests`.
+The notebooks provide the explanation and experiments for each task. The Task 3 notebook uses the shared GBM Monte Carlo simulators in `src/stochastic_models/gbm.py` (exact terminal sampling, exact grid transitions, and Euler–Maruyama, plus the exact moments of GBM and of the Euler scheme) and the `monte_carlo_estimate` helper in `src/stochastic_models/utils.py`, and running it writes its figures and tables to `results/` with a `03_` prefix; the remaining tasks are still starter templates. Run the tests with `python -m unittest discover -s tests`.
 
 ## Prerequisites
 
