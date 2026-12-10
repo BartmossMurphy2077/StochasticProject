@@ -49,8 +49,8 @@ The notebooks are reserved for these topics:
 | `notebooks/04_european_call.ipynb` | Task 4. European call, Monte Carlo and Black–Scholes. |
 | `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Joint continuous and discrete barrier study and continuous grid refinement. |
 | `notebooks/06_discrete_barrier_options.ipynb` | Task 6. Standalone discrete barrier pricing, monitoring schedules, and sensitivity. |
-| `notebooks/07_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
-| `notebooks/08_snowball_options.ipynb` | Task 8 (optional). Snowball option case study. |
+| `notebooks/06_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
+| `notebooks/07_snowball_options.ipynb` | Task 8 (optional). Snowball option case study. |
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
@@ -176,8 +176,8 @@ Recommended order:
 4. `04_european_call.ipynb`
 5. `05_barrier_options.ipynb`
 6. `06_discrete_barrier_options.ipynb`
-7. `07_jump_diffusion.ipynb`
-8. `08_snowball_options.ipynb` (optional case study)
+7. `06_jump_diffusion.ipynb`
+8. `07_snowball_options.ipynb` (optional case study)
 
 Later notebooks assume the earlier processes are understood. Barrier and European pricing both rely on geometric Brownian motion. The jump-diffusion notebook should be in place before any experiment that adds jumps to a price path.
 

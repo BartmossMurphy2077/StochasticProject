@@ -43,7 +43,7 @@ generated six tables and five figures.
 Christian and Codex · `feature/amazon-barrier-study`
 
 - Added `notebooks/06_discrete_barrier_options.ipynb` and listed it in the
-  README. The jump-diffusion notebook belongs to Task 7.
+  README. The existing `06_jump_diffusion.ipynb` belongs to Task 7.
 - The new notebook uses the same Amazon calibration and pricing functions.
   It includes a missed-crossing example, nested schedules with shared exact
   GBM paths, a paired continuous comparison, daily barrier and volatility
@@ -61,18 +61,3 @@ Christian and Codex · `feature/amazon-barrier-study`
 - The case still uses evenly spaced dates in model time and illustrative
   contract parameters. The next integration check is to rerun the Task 6
   notebook when the shared Task 3 code is combined with the barrier branch.
-
-## Notebook numbering · 6 December 2026
-
-Christian and Codex · `feature/amazon-barrier-study`
-
-The notebook filenames now follow assignment order. Task 7 is
-`notebooks/07_jump_diffusion.ipynb`, and the optional snowball case is
-`notebooks/08_snowball_options.ipynb`. Both files were renamed with their
-contents preserved byte for byte. The README paths and notebook sequence were
-verified against the eight files.
-
-When integrating `feature/06-jump-diffusion`, carry the contributor's
-implemented notebook into the Task 7 path and update its repository-root
-lookup from `06_jump_diffusion.ipynb` to `07_jump_diffusion.ipynb`. Rerun that
-notebook from the project root and from `notebooks/` after integration.
