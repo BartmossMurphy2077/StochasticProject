@@ -87,8 +87,8 @@ def scaled_random_walk(
 def first_passage_times(times, paths, level: float) -> np.ndarray:
     """Return the first grid time at which each path is at or above ``level``.
 
-    Paths that never reach the level on the grid get ``inf``. The result can
-    only be later than the true first-passage time, because a crossing between
+    Paths that never reach the level on the grid get ``inf``. The result is
+    never earlier than the true first-passage time, because a crossing between
     grid points is missed.
     """
     times = np.asarray(times, dtype=float)
