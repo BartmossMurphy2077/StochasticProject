@@ -55,6 +55,56 @@ jupyter lab
 
 Select **Python (Stochastic Models)** and run notebooks from top to bottom. Notebook outputs are written beneath `results/` and are excluded from Git. The optional Atlanta Fed panel in Notebook 08 uses `openpyxl`, which is installed with the project requirements.
 
+## Running Notebook 08
+
+Notebook 08 reads three verified CSV files from `data/task8/raw/`. Download the current EconFutures release and the two FRED target-range series from the repository root. Windows PowerShell uses `curl.exe`; on macOS or Linux, use `curl`.
+
+```powershell
+New-Item -ItemType Directory -Force data/task8/raw | Out-Null
+curl.exe -L "https://kalshi-and-the-rise-of-macro-markets.s3.amazonaws.com/daily_distribution_data/wide/daily_distributions_fed_levels.csv" -o data/task8/raw/econfutures_live.csv
+curl.exe -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARL.csv
+curl.exe -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARU.csv
+```
+
+On macOS or Linux, use these equivalent commands:
+
+```bash
+mkdir -p data/task8/raw
+curl -L "https://kalshi-and-the-rise-of-macro-markets.s3.amazonaws.com/daily_distribution_data/wide/daily_distributions_fed_levels.csv" -o data/task8/raw/econfutures_live.csv
+curl -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARL.csv
+curl -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARU.csv
+```
+
+The EconFutures URL is updated over time. Notebook 08 uses the frozen December 4, 2026 snapshot, so filter later rows out of the downloaded release before running the notebook. Run this from the repository root:
+
+```python
+import csv
+from hashlib import sha256
+from pathlib import Path
+
+folder = Path("data/task8/raw")
+source = folder / "econfutures_live.csv"
+target = folder / "econfutures_fed_levels.csv"
+with source.open(encoding="utf-8-sig", newline="") as input_file:
+    reader = csv.DictReader(input_file)
+    columns = reader.fieldnames
+    rows = [row for row in reader if row["date"] <= "2026-12-04"]
+with target.open("w", encoding="utf-8", newline="") as output_file:
+    writer = csv.DictWriter(output_file, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+
+expected = "1703b4d636d205bd93bff26b981afa73a1d24cb95a6f594ed6295253ca01a20a"
+actual = sha256(target.read_bytes()).hexdigest()
+if actual != expected:
+    raise RuntimeError(f"EconFutures snapshot hash mismatch: {actual}")
+print("Frozen EconFutures snapshot verified.")
+```
+
+The current release filters to the expected snapshot and hash. If EconFutures changes earlier rows, this check will stop; use the archived December 6 file documented in [`DATA_SOURCES.md`](docs/task8/DATA_SOURCES.md) instead. Notebook 08 also verifies both FRED hashes when it runs. Then install the dependencies using the setup above, start JupyterLab, and run `notebooks/08_prediction_markets.ipynb` with the **Python (Stochastic Models)** kernel.
+
+The Atlanta Fed SOFR panel is optional. To include it, place the exact archived `atlanta_mpt_histdata.xlsx` file in `data/task8/raw/`; its expected hash and source notes are in [`DATA_SOURCES.md`](docs/task8/DATA_SOURCES.md). `openpyxl` is included in `requirements.txt`.
+
 ## Tests
 
 Run the unit test suite from the repository root:
