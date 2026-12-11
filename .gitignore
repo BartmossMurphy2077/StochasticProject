@@ -1,5 +1,6 @@
 # Virtual environment
 .venv/
+results/ 
 
 # Python cache and bytecode
 __pycache__/
@@ -25,12 +26,10 @@ build/
 .mypy_cache/
 .ruff_cache/
 
-# Generated Task 1 and Task 2 notebook outputs
-/results/figures/task01/
-/results/tables/task01/
-/results/figures/task02/
-/results/tables/task02/
-
-# Generated Task 8B outputs
-/results/tables/task08/
-/results/figures/task08/
+# Generated option study outputs
+/results/figures/task04/
+/results/tables/task04/
+/results/figures/task05_06/
+/results/tables/task05_06/
+/results/figures/task06/
+/results/tables/task06/

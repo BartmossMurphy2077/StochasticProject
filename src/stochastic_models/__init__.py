@@ -1,8 +1,8 @@
 """Reusable code for Stochastic Models with Applications.
 
 Notebooks should import functions from this package instead of copying
-implementations between notebooks. Simulation and pricing routines will be
-added in the modules below; this package currently provides structure only.
+implementations between notebooks. Shared simulation and pricing routines live
+in the modules below.
 
 Modules
 -------
