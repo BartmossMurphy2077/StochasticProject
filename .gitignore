@@ -1,6 +1,6 @@
 # Virtual environment
 .venv/
-results/ 
+results/
 
 # Python cache and bytecode
 __pycache__/
@@ -25,11 +25,3 @@ build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-
-# Generated option study outputs
-/results/figures/task04/
-/results/tables/task04/
-/results/figures/task05_06/
-/results/tables/task05_06/
-/results/figures/task06/
-/results/tables/task06/

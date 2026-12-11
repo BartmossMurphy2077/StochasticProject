@@ -1,22 +1,11 @@
-"""Shared inputs for the Amazon option experiments."""
-
-Implemented:
-
-- :func:`monte_carlo_estimate`, a sample-mean estimator with its standard
-  error and a normal-approximation confidence interval.
-
-Planned contents:
-
-- A helper that builds a NumPy random generator with ``numpy.random.default_rng``
-  and an explicit seed.
-- Helpers that resolve paths under ``results/figures`` and ``results/tables``
-  from the project root, without hardcoded absolute paths.
-"""
+"""Shared Monte Carlo and Amazon option-study helpers."""
 
 from dataclasses import dataclass
+from pathlib import Path
 from statistics import NormalDist
 
 import numpy as np
+import pandas as pd
 
 
 @dataclass(frozen=True)
@@ -62,13 +51,6 @@ def monte_carlo_estimate(samples, confidence: float = 0.95) -> MonteCarloEstimat
         ci_high=estimate + z * std_error,
         n_samples=int(values.size),
     )
-from dataclasses import dataclass
-from pathlib import Path
-
-import numpy as np
-import pandas as pd
-
-
 @dataclass(frozen=True)
 class AmazonCallCase:
     spot: float
