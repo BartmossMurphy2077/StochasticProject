@@ -24,7 +24,7 @@ The notebooks are reserved for these topics:
 5. Continuously monitored up-and-out barrier options.
 6. Discretely monitored up-and-out barrier options.
 7. Jump-diffusion models.
-8. An optional snowball option case study.
+8. An optional case study. Our team chose Task 8B on prediction markets and monetary policy.
 
 ## Project Structure
 
@@ -50,7 +50,8 @@ The notebooks are reserved for these topics:
 | `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Joint continuous and discrete barrier study and continuous grid refinement. |
 | `notebooks/06_discrete_barrier_options.ipynb` | Task 6. Standalone discrete barrier pricing, monitoring schedules, and sensitivity. |
 | `notebooks/06_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
-| `notebooks/07_snowball_options.ipynb` | Task 8 (optional). Snowball option case study. |
+| `notebooks/07_snowball_options.ipynb` | Task 8A. Optional snowball case-study template. |
+| `notebooks/08_prediction_markets.ipynb` | Task 8B. Prediction markets and monetary policy. |
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
