@@ -1,237 +1,126 @@
 # Stochastic Models with Applications
 
-University group project on Monte Carlo simulation, stochastic processes, and financial applications.
+University project on stochastic processes, Monte Carlo methods, and financial applications.
 
-The repository holds shared Python code, Jupyter notebooks, and a place for figures and tables. Mathematical models and experiments are added notebook by notebook.
+The notebooks present the experiments. Reusable simulation and pricing functions live in `src/stochastic_models/`, with unit tests in `tests/`.
 
-## Project Overview
+## Notebooks
 
-The project studies a small set of stochastic processes and then uses those processes to price financial options. Work is split between numerical simulation, comparison with known theoretical results, and interpretation of the estimates.
+| Notebook | Topic | Status |
+| --- | --- | --- |
+| `01_poisson_process.ipynb` | Poisson process simulation and validation | Implemented |
+| `02_brownian_motion.ipynb` | Brownian motion and random walks | Implemented |
+| `03_geometric_brownian_motion.ipynb` | Geometric Brownian motion methods | Implemented |
+| `04_european_call.ipynb` | European call pricing and Black-Scholes comparison | Implemented |
+| `05_barrier_options.ipynb` | Continuous and discrete up-and-out barriers | Implemented |
+| `06_discrete_barrier_options.ipynb` | Discrete barrier monitoring and sensitivity | Implemented |
+| `06_jump_diffusion.ipynb` | Merton jump-diffusion | Implemented |
+| `07_snowball_options.ipynb` | Optional snowball option case study | Starter template |
+| `08_prediction_markets.ipynb` | Prediction markets and the December 2026 Fed decision | Implemented; requires local archival data |
 
-Two themes run through the notebooks:
+Notebooks 04, 05 and 06 use the bundled Amazon closing-price data in `notebooks/data/`. Notebook 08 verifies its archival inputs against the SHA-256 hashes in [`docs/task8/DATA_SOURCES.md`](docs/task8/DATA_SOURCES.md). The required files belong under `data/task8/raw/`; the raw archive is kept locally and ignored by Git; processed data is also ignored. See the data notes for source details and the optional Atlanta Fed workbook.
 
-- Simulate a process and check that the numerical results match the theory.
-- Use the simulated paths to estimate option prices, including cases where a closed-form benchmark exists.
+## Setup
 
-## Project Objectives
-
-The notebooks are reserved for these topics:
-
-1. Poisson process simulation and numerical validation.
-2. Brownian motion simulation and numerical validation.
-3. Geometric Brownian motion.
-4. European call option pricing with Monte Carlo, compared with the Black–Scholes price.
-5. Continuously monitored up-and-out barrier options.
-6. Discretely monitored up-and-out barrier options.
-7. Jump-diffusion models.
-8. An optional case study. Our team chose Task 8B on prediction markets and monetary policy.
-
-## Project Structure
-
-```text
-.
-├── notebooks/          Experiments, explanations, and plots
-├── src/stochastic_models/   Reusable Python functions imported by the notebooks
-├── results/figures/    Saved figures
-├── results/tables/     Saved tables
-├── docs/               Extra written notes, if the team adds them later
-├── .venv/              Local virtual environment (not shared)
-├── requirements.txt    Python dependencies
-├── pyproject.toml      Makes the src package importable after an editable install
-└── README.md
-```
-
-| Path | Role |
-|---|---|
-| `notebooks/01_poisson_process.ipynb` | Task 1. Poisson process simulation and checks. |
-| `notebooks/02_brownian_motion.ipynb` | Task 2. Brownian motion simulation and checks. |
-| `notebooks/03_geometric_brownian_motion.ipynb` | Task 3. Geometric Brownian motion. |
-| `notebooks/04_european_call.ipynb` | Task 4. European call, Monte Carlo and Black–Scholes. |
-| `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Joint continuous and discrete barrier study and continuous grid refinement. |
-| `notebooks/06_discrete_barrier_options.ipynb` | Task 6. Standalone discrete barrier pricing, monitoring schedules, and sensitivity. |
-| `notebooks/06_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
-| `notebooks/07_snowball_options.ipynb` | Task 8A. Optional snowball case-study template. |
-| `notebooks/08_prediction_markets.ipynb` | Task 8B. Prediction markets and monetary policy. |
-| `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
-| `results/` | Output produced by notebooks. Figures and tables are kept separate. |
-
-The notebooks provide the explanation and experiments for each task. The Task 3 notebook uses the shared GBM Monte Carlo simulators in `src/stochastic_models/gbm.py` (exact terminal sampling, exact grid transitions, and Euler–Maruyama, plus the exact moments of GBM and of the Euler scheme) and the `monte_carlo_estimate` helper in `src/stochastic_models/utils.py`, and running it writes its figures and tables to `results/` with a `03_` prefix. Its figures use the shared dark theme in `src/stochastic_models/plotting.py`, which other notebooks can apply with `plotting.apply_theme()` so the slides match; the remaining tasks are still starter templates. Run the tests with `python -m unittest discover -s tests`.
-
-## Prerequisites
-
-Install these before working on the project:
-
-- **Python 3.12** (3.11 is also suitable). Check with `python --version`.
-- **Git**, for sharing changes in the existing repository.
-- **JupyterLab**, installed into the virtual environment from `requirements.txt`. You do not need a separate global install.
-
-On Windows, if `python` is not 3.11 or 3.12, create the environment with `py -3.12` as shown below.
-
-## Installation
-
-Run these commands from this project directory.
-
-### 1. Open the project directory
+Python 3.11 or newer is required. From the repository root, create and activate a virtual environment.
 
 **Windows PowerShell**
-
-```powershell
-cd C:\Users\hugok\OneDrive\Dokumenty\GitHub\StochasticProject
-```
-
-**Windows Command Prompt**
-
-```cmd
-cd C:\Users\hugok\OneDrive\Dokumenty\GitHub\StochasticProject
-```
-
-**macOS/Linux**
-
-```bash
-cd /path/to/StochasticProject
-```
-
-Use the path where this project actually lives on that machine.
-
-### 2. Create the virtual environment
-
-Skip this step if `.venv` already exists.
-
-**Windows PowerShell or Command Prompt**
 
 ```powershell
 py -3.12 -m venv .venv
-```
-
-If Python 3.12 is already the `python` command:
-
-```powershell
-python -m venv .venv
-```
-
-**macOS/Linux**
-
-```bash
-python3 -m venv .venv
-```
-
-### 3. Activate it
-
-**Windows PowerShell**
-
-```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-If execution policy blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again.
-
-**Windows Command Prompt**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**macOS/Linux**
+**macOS or Linux**
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 4. Install dependencies
-
-With the environment activated:
+Then install the project dependencies and register a Jupyter kernel:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
-```
-
-The last command registers `stochastic_models` so notebooks and scripts can import it from the project root. Dependencies stay listed in `requirements.txt`.
-
-Register a Jupyter kernel that points at this environment:
-
-```bash
 python -m ipykernel install --user --name stochastic-models --display-name "Python (Stochastic Models)"
 ```
 
-### 5. Start JupyterLab
-
-With the environment still activated:
+Start JupyterLab with the environment activated:
 
 ```bash
 jupyter lab
 ```
 
-Activation puts this project's JupyterLab on `PATH`. If Anaconda or another Python is also installed, starting JupyterLab from an unactivated shell can open that other installation instead of `.venv`.
+Select **Python (Stochastic Models)** and run notebooks from top to bottom. Notebook outputs are written beneath `results/` and are excluded from Git. The optional Atlanta Fed panel in Notebook 08 uses `openpyxl`, which is installed with the project requirements.
 
-## Running the Notebooks
+## Running Notebook 08
 
-In JupyterLab, select the kernel **Python (Stochastic Models)** if it is not already selected. Run cells from top to bottom. The Amazon notebooks each run independently using the bundled dataset. Each study uses its own subfolder for figures and tables. Notebook 04 uses `task04`, Notebook 05 uses `task05_06`, and the discrete barrier notebook uses `task06`.
+Notebook 08 reads three verified CSV files from `data/task8/raw/`. Download the current EconFutures release and the two FRED target-range series from the repository root. Windows PowerShell uses `curl.exe`; on macOS or Linux, use `curl`.
 
-Recommended order:
-
-1. `01_poisson_process.ipynb`
-2. `02_brownian_motion.ipynb`
-3. `03_geometric_brownian_motion.ipynb`
-4. `04_european_call.ipynb`
-5. `05_barrier_options.ipynb`
-6. `06_discrete_barrier_options.ipynb`
-7. `06_jump_diffusion.ipynb`
-8. `07_snowball_options.ipynb` (optional case study)
-
-Later notebooks assume the earlier processes are understood. Barrier and European pricing both rely on geometric Brownian motion. The jump-diffusion notebook should be in place before any experiment that adds jumps to a price path.
-
-Suggested section order inside every notebook:
-
-1. Introduction and objectives
-2. Mathematical background
-3. Simulation methodology
-4. Implementation
-5. Numerical experiments
-6. Visualisations
-7. Comparison with theoretical results
-8. Interpretation and conclusions
-
-Keep explanations and experiments in the notebooks. Put functions that more than one notebook needs in `src/stochastic_models/`.
-
-Import the shared package from a notebook or script after the editable install:
-
-```python
-from stochastic_models import poisson
+```powershell
+New-Item -ItemType Directory -Force data/task8/raw | Out-Null
+curl.exe -L "https://kalshi-and-the-rise-of-macro-markets.s3.amazonaws.com/daily_distribution_data/wide/daily_distributions_fed_levels.csv" -o data/task8/raw/econfutures_live.csv
+curl.exe -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARL.csv
+curl.exe -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARU.csv
 ```
 
-## Reproducibility
+On macOS or Linux, use these equivalent commands:
 
-Monte Carlo estimates change when the random draws change. Fix the random seed for any result the team wants to compare or hand in, and record that seed next to the experiment.
-
-Use NumPy’s generator API:
-
-```python
-import numpy as np
-
-rng = np.random.default_rng(seed)
+```bash
+mkdir -p data/task8/raw
+curl -L "https://kalshi-and-the-rise-of-macro-markets.s3.amazonaws.com/daily_distribution_data/wide/daily_distributions_fed_levels.csv" -o data/task8/raw/econfutures_live.csv
+curl -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARL.csv
+curl -L "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-01-01&coed=2026-12-05" -o data/task8/raw/DFEDTARU.csv
 ```
 
-Pass `rng` into simulation functions. Do not rely on the global random state (`numpy.random.seed` together with `numpy.random.rand` and similar). A generator makes each experiment independent and keeps later draws from silently changing earlier results.
+The EconFutures URL is updated over time. Notebook 08 uses the frozen December 4, 2026 snapshot, so filter later rows out of the downloaded release before running the notebook. Run this from the repository root:
 
-Save figures under `results/figures/` and tables under `results/tables/` with relative paths from the project root.
+```python
+import csv
+from hashlib import sha256
+from pathlib import Path
 
-## Team Collaboration
+folder = Path("data/task8/raw")
+source = folder / "econfutures_live.csv"
+target = folder / "econfutures_fed_levels.csv"
+with source.open(encoding="utf-8-sig", newline="") as input_file:
+    reader = csv.DictReader(input_file)
+    columns = reader.fieldnames
+    rows = [row for row in reader if row["date"] <= "2026-12-04"]
+with target.open("w", encoding="utf-8", newline="") as output_file:
+    writer = csv.DictWriter(output_file, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
 
-Reusable mathematics lives in `src/stochastic_models/`. Each module has a single job: Poisson paths, Brownian paths, geometric Brownian motion, jump-diffusion, option payoffs, and small shared helpers. If two notebooks need the same calculation, add it once in the package and import it.
+expected = "1703b4d636d205bd93bff26b981afa73a1d24cb95a6f594ed6295253ca01a20a"
+actual = sha256(target.read_bytes()).hexdigest()
+if actual != expected:
+    raise RuntimeError(f"EconFutures snapshot hash mismatch: {actual}")
+print("Frozen EconFutures snapshot verified.")
+```
 
-Use the existing folders as follows:
+The current release filters to the expected snapshot and hash. If EconFutures changes earlier rows, this check will stop; use the archived December 6 file documented in [`DATA_SOURCES.md`](docs/task8/DATA_SOURCES.md) instead. Notebook 08 also verifies both FRED hashes when it runs. Then install the dependencies using the setup above, start JupyterLab, and run `notebooks/08_prediction_markets.ipynb` with the **Python (Stochastic Models)** kernel.
 
-- Edit the notebook that matches the task you are working on.
-- Add or change shared functions in the matching module under `src/stochastic_models/`.
-- Write outputs to `results/`, not into the source tree.
-- Keep notes that are not part of a notebook in `docs/`.
+The Atlanta Fed SOFR panel is optional. To include it, place the exact archived `atlanta_mpt_histdata.xlsx` file in `data/task8/raw/`; its expected hash and source notes are in [`DATA_SOURCES.md`](docs/task8/DATA_SOURCES.md). `openpyxl` is included in `requirements.txt`.
 
-Do not copy a finished function from one notebook into another. Do not install packages into the global Python environment; install them into `.venv` and add them to `requirements.txt` when the whole team needs them.
+## Tests
 
-`.venv/` is local. Each person creates it on their own machine using the steps above.
+Run the unit test suite from the repository root:
 
-## Team Contribution
+```bash
+python -m unittest discover -s tests -v
+```
 
-Team members and individual contributions can be recorded here as the work progresses.
+## Repository layout
+
+```text
+notebooks/                  Experiments and explanations
+notebooks/data/             Bundled Amazon closing prices
+src/stochastic_models/      Shared stochastic simulation and pricing code
+tests/                      Unit tests
+data/task8/raw/             Local Task 8 source data (ignored)
+docs/task8/DATA_SOURCES.md  Task 8 data provenance and setup
+results/                    Generated notebook figures and tables (ignored)
+```

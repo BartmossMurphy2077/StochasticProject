@@ -1,7 +1,7 @@
 # Task 8B · Data Sources and Availability
 
-Checked on December 6, 2026. The [research plan](RESEARCH_PLAN.md) uses
-Kalshi-derived distributions for the main empirical study.
+Data provenance and source availability for the Task 8B notebook. The main
+empirical study uses Kalshi-derived distributions published by EconFutures.
 
 | Source | Availability verified | Use in the study |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ because broad dataset redistribution rights were not established.
   **1.02%** to holding the rate and **1.02%** to a 50 bp hike under the
   publisher's bin mapping. Other listed bins had zero estimated mass. These
   are pre-release market-implied estimates as preserved on December 6.
-- **Local source file.** `data/task8/raw/2026-12-06/econfutures_fed_levels.csv`
+- **Local source file.** `data/task8/raw/econfutures_fed_levels.csv`
   is an unchanged 1,354,483-byte copy. SHA-256
   `1703b4d636d205bd93bff26b981afa73a1d24cb95a6f594ed6295253ca01a20a`.
   [Download from the study authors](https://kalshi-and-the-rise-of-macro-markets.s3.amazonaws.com/daily_distribution_data/wide/daily_distributions_fed_levels.csv)
@@ -106,7 +106,7 @@ daily bounds do not identify which dates were FOMC decisions.
 
 From the repository root, follow the README's environment and kernel steps.
 The notebook verifies the exact archival inputs before using them. These are
-the required files under `data/task8/raw/2026-12-06/`.
+the required files under `data/task8/raw/`.
 
 | File | SHA-256 |
 | --- | --- |
@@ -118,9 +118,8 @@ Use the December 6 archive on the original checkout. A collaborator with
 permitted access to the same archive can place those exact files in the listed
 folder and check the hashes. The live URL has since updated. For the optional
 quarterly SOFR exhibit, also preserve `atlanta_mpt_histdata.xlsx` in the same
-folder and install `openpyxl` in the project environment with
-`python -m pip install 'openpyxl>=3.1,<4'`. The notebook will display a notice
-if that exhibit's inputs are absent. The generated results are local under
+folder. `openpyxl` is included in `requirements.txt`. The notebook will
+display a notice if that exhibit's workbook is absent. The generated results are local under
 `results/tables/task08/` and `results/figures/task08/`.
 
 ## December decision and historical scores
