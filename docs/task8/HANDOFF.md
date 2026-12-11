@@ -49,3 +49,37 @@
 4. Prepare two slides from verified results. Use a qualitative comparison for
    any source whose probability distribution or observation time remains
    unavailable.
+
+## Notebook implementation · December 11, 2026
+
+**Christian and Codex** on `feature/task8-prediction-markets`, based on
+`origin/main` at `fb9d74e`. Latest milestone is
+`Build Task 8B prediction markets notebook`. Use
+`git log -1 --format='%h %s'` for the commit ID.
+
+- Added [Notebook 08](../../notebooks/08_prediction_markets.ipynb), reusable
+  policy-distribution calculations in `src/stochastic_models/monetary_policy.py`,
+  and `tests/test_monetary_policy.py`. Updated the README, data provenance,
+  and ignore rules for generated Task 8 outputs.
+- The notebook checks archival hashes, plots 37 daily market-implied
+  distributions, and compares a 100,000-draw simulation against exact
+  moments. The convergence experiment estimates mean and variance errors.
+  The four-meeting illustration compares exact convolution and simulated
+  cumulative changes with independent increments.
+- The frozen distribution assigned 97.9592% to the realized +25 bp hike.
+  The official outcome raised the range to 4.00%–4.25%. Its Brier score is
+  0.00062474 and log loss is 0.02061929. July, September, and October are
+  evaluated retrospectively at one- and seven-day horizons.
+- The Atlanta Fed workbook contains a separate quarterly SOFR comparison.
+  A matched numerical CME comparison needs a usable official export and
+  observation times. The live download attempt redirected to login and
+  returned an error.
+- Independent mathematical, policy and data checks were completed. Five
+  unit tests passed. Run All passed with eight code cells and produced
+  nine CSVs and four figures when the optional SOFR inputs were available.
+  Figures and tables are generated under `results/figures/task08/` and
+  `results/tables/task08/`. Data licensing and input paths are in the
+  [data notes](DATA_SOURCES.md).
+
+For the presentation, use the December expectation plot and the prospective
+score. The convergence and convolution figures are available as backup.

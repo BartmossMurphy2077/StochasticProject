@@ -57,7 +57,7 @@ because broad dataset redistribution rights were not established.
 - **Forecast check.** The row assigns about **97.96%** to a 25 bp hike,
   **1.02%** to holding the rate and **1.02%** to a 50 bp hike under the
   publisher's bin mapping. Other listed bins had zero estimated mass. These
-  are pre-release market-implied estimates. The outcome is pending.
+  are pre-release market-implied estimates as preserved on December 6.
 - **Local source file.** `data/task8/raw/2026-12-06/econfutures_fed_levels.csv`
   is an unchanged 1,354,483-byte copy. SHA-256
   `1703b4d636d205bd93bff26b981afa73a1d24cb95a6f594ed6295253ca01a20a`.
@@ -101,3 +101,38 @@ before the forecast cutoff. For the December decision, record the range from
 the official statement and check the later effective date separately. Stable
 daily bounds do not identify which dates were FOMC decisions.
 [Meeting calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) · [Previous statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm) · [FRED lower bound](https://fred.stlouisfed.org/series/DFEDTARL) · [FRED upper bound](https://fred.stlouisfed.org/series/DFEDTARU)
+
+## Running the Task 8B notebook
+
+From the repository root, follow the README's environment and kernel steps.
+The notebook verifies the exact archival inputs before using them. These are
+the required files under `data/task8/raw/2026-12-06/`.
+
+| File | SHA-256 |
+| --- | --- |
+| `econfutures_fed_levels.csv` | `1703b4d636d205bd93bff26b981afa73a1d24cb95a6f594ed6295253ca01a20a` |
+| `DFEDTARL.csv` | `1c3e96e5fc2b415842ce8bf0ed80472c3d567539d328f72a78e8fac1efd78652` |
+| `DFEDTARU.csv` | `cb219dace53b7f06411f57086eae3fb09402939a838f0d6d1b6dac1339ec5c12` |
+
+Use the December 6 archive on the original checkout. A collaborator with
+permitted access to the same archive can place those exact files in the listed
+folder and check the hashes. The live URL has since updated. For the optional
+quarterly SOFR exhibit, also preserve `atlanta_mpt_histdata.xlsx` in the same
+folder and install `openpyxl` in the project environment with
+`python -m pip install 'openpyxl>=3.1,<4'`. The notebook will display a notice
+if that exhibit's inputs are absent. The generated results are local under
+`results/tables/task08/` and `results/figures/task08/`.
+
+## December decision and historical scores
+
+On December 9, 2026 at 19:00 UTC the Fed announced a 25 bp increase to
+4.00%–4.25%, effective December 10. The announcement supplies the realized
+outcome for the frozen forecast. A separate FRED check at 05:52 UTC on
+December 11 still returned December 9 as the latest observation, so the
+implementation note supplies the effective date. The original forecast
+archive was retained. The three historical meetings use dated pre-release
+input rows matched to official statements. [December statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [Implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm) · [FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
+
+A follow-up attempt at the CME meeting export redirected to a login and
+returned an error. A quantitative CME comparison still requires a matching
+and usable data export.

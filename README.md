@@ -24,7 +24,7 @@ The notebooks are reserved for these topics:
 5. Continuously monitored up-and-out barrier options.
 6. Discretely monitored up-and-out barrier options.
 7. Jump-diffusion models.
-8. An optional snowball option case study.
+8. An optional case study. Our team chose Task 8B on prediction markets and monetary policy.
 
 ## Project Structure
 
@@ -49,11 +49,12 @@ The notebooks are reserved for these topics:
 | `notebooks/04_european_call.ipynb` | Task 4. European call, Monte Carlo and Black–Scholes. |
 | `notebooks/05_barrier_options.ipynb` | Tasks 5 and 6. Continuous and discrete up-and-out barriers. |
 | `notebooks/06_jump_diffusion.ipynb` | Task 7. Jump-diffusion models. |
-| `notebooks/07_snowball_options.ipynb` | Task 8 (optional). Snowball option case study. |
+| `notebooks/07_snowball_options.ipynb` | Task 8A. Optional snowball case-study template. |
+| `notebooks/08_prediction_markets.ipynb` | Task 8B. Prediction markets and monetary policy. |
 | `src/stochastic_models/` | Shared implementations so notebooks do not copy the same code. |
 | `results/` | Output produced by notebooks. Figures and tables are kept separate. |
 
-Each notebook is a starter template: a title, the task it belongs to, a short description, and the section headings the analysis should follow. The algorithms themselves are not written yet.
+The Task 8B notebook uses a local market-data archive and runs independently of Tasks 1–7. See [Task 8B data and setup](docs/task8/DATA_SOURCES.md).
 
 ## Prerequisites
 
@@ -175,7 +176,7 @@ Recommended order:
 4. `04_european_call.ipynb`
 5. `05_barrier_options.ipynb`
 6. `06_jump_diffusion.ipynb`
-7. `07_snowball_options.ipynb` (optional case study)
+7. `08_prediction_markets.ipynb` (our Task 8B case study)
 
 Later notebooks assume the earlier processes are understood. Barrier and European pricing both rely on geometric Brownian motion. The jump-diffusion notebook should be in place before any experiment that adds jumps to a price path.
 

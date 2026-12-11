@@ -24,3 +24,7 @@ build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Generated Task 8B outputs
+/results/tables/task08/
+/results/figures/task08/
