@@ -23,11 +23,11 @@ import numpy as np
 class MonteCarloEstimate:
     """Result of a Monte Carlo sample-mean estimate."""
 
-    estimate: float
-    std_error: float
-    ci_low: float
-    ci_high: float
-    n_samples: int
+    estimate: float   # sample mean, the estimate of E[X]
+    std_error: float  # standard error of the sample mean, s / sqrt(n)
+    ci_low: float     # lower end of the confidence interval
+    ci_high: float    # upper end of the confidence interval
+    n_samples: int    # number of samples n used
 
 
 def monte_carlo_estimate(samples, confidence: float = 0.95) -> MonteCarloEstimate:
@@ -38,7 +38,10 @@ def monte_carlo_estimate(samples, confidence: float = 0.95) -> MonteCarloEstimat
     ``estimate +/- z * std_error`` with ``z`` the normal quantile for
     ``confidence``.
     """
+    # Accept any array-like (list, column of paths, ...) and flatten it to 1-D floats.
     values = np.asarray(samples, dtype=float).ravel()
+    # Input checks: the sample standard deviation needs n >= 2, and a single NaN/inf
+    # would silently poison the mean.
     if values.size < 2:
         raise ValueError("at least two samples are required")
     if not np.all(np.isfinite(values)):
@@ -47,7 +50,10 @@ def monte_carlo_estimate(samples, confidence: float = 0.95) -> MonteCarloEstimat
         raise ValueError("confidence must lie strictly between 0 and 1")
 
     estimate = float(values.mean())
+    # ddof=1 gives the unbiased sample variance (divide by n - 1); dividing by sqrt(n)
+    # turns the spread of one sample into the spread of the mean of n samples.
     std_error = float(values.std(ddof=1) / np.sqrt(values.size))
+    # Two-sided normal quantile: for 95% this is Phi^{-1}(0.975) = 1.96.
     z = NormalDist().inv_cdf(0.5 + confidence / 2)
     return MonteCarloEstimate(
         estimate=estimate,
