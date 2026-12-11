@@ -30,3 +30,7 @@ build/
 /results/tables/task01/
 /results/figures/task02/
 /results/tables/task02/
+
+# Generated Task 8B outputs
+/results/tables/task08/
+/results/figures/task08/
