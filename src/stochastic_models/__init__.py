@@ -16,6 +16,8 @@ jump_diffusion
     Jump-diffusion process simulation.
 options
     Option payoffs and Monte Carlo pricing helpers.
+plotting
+    Shared "midnight" figure theme so all notebooks' figures match on the slides.
 utils
     Shared helpers such as random generators and output paths.
 """
@@ -25,6 +27,7 @@ __all__ = [
     "gbm",
     "jump_diffusion",
     "options",
+    "plotting",
     "poisson",
     "utils",
 ]
