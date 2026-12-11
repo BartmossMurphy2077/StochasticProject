@@ -25,6 +25,12 @@ build/
 .mypy_cache/
 .ruff_cache/
 
+# Generated Task 1 and Task 2 notebook outputs
+/results/figures/task01/
+/results/tables/task01/
+/results/figures/task02/
+/results/tables/task02/
+
 # Generated Task 8B outputs
 /results/tables/task08/
 /results/figures/task08/
